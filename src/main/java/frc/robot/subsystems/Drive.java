@@ -16,6 +16,7 @@ import edu.wpi.first.math.kinematics.ChassisSpeeds;
 import edu.wpi.first.math.kinematics.SwerveDriveKinematics;
 import edu.wpi.first.math.trajectory.Trajectory;
 import edu.wpi.first.wpilibj.DriverStation;
+import edu.wpi.first.wpilibj.DriverStation.Alliance;
 import edu.wpi.first.wpilibj.Filesystem;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.Command;
@@ -128,10 +129,18 @@ public class Drive extends SubsystemBase
   }
 
   private void setDriverStationPose(){
-    var alliance = DriverStation.getAlliance();
-    int location = DriverStation.getLocation().getAsInt();
+    Alliance alliance = Alliance.Red;
+    int location = 0;
+    try {
+      alliance = DriverStation.getAlliance().get();
+      location = DriverStation.getLocation().getAsInt();
+    } catch (Exception e) {
+      System.out.println("Failed to get alliance/DS Location. Starting pose will be hella wrong.");
+      startingPose = Constants.redStartPose1;
+      return;
+    }
 
-    if(alliance.get() == DriverStation.Alliance.Red){
+    if(alliance == DriverStation.Alliance.Blue){
       switch(location){
         case 1:
           startingPose = Constants.redStartPose1;

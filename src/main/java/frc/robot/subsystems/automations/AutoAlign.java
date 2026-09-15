@@ -17,6 +17,7 @@ import edu.wpi.first.math.geometry.Rotation2d;
 import edu.wpi.first.units.measure.Distance;
 import edu.wpi.first.wpilibj.DriverStation;
 import edu.wpi.first.wpilibj.DriverStation.Alliance;
+import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 import frc.robot.constants.autoConstants;
 import frc.robot.subsystems.Drive;
@@ -59,8 +60,20 @@ public class AutoAlign extends SubsystemBase{
     }
 
     private Pose2d getHubPos(){
-        Pose2d hubPos = (DriverStation.getAlliance().get() == Alliance.Blue) ? autoConstants.HubB : autoConstants.HubR;
-        return hubPos;
+        var alliance = DriverStation.getAlliance();
+
+        var alliancePresent = alliance.isPresent();
+        
+        SmartDashboard.putBoolean("HubPos Alliance Present", alliancePresent);
+
+        if (alliancePresent) {
+            Pose2d hubPos = (DriverStation.getAlliance().get() == Alliance.Blue) ? autoConstants.HubB : autoConstants.HubR;
+            return hubPos;
+        } else {
+            return autoConstants.HubB;
+        }
+
+
     }
 
     //Path finding
